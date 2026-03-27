@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Clock</title>
+    <style>
+        body { font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background-color: #f0f0f0; }
+        #clock { font-size: 2em; }
+    </style>
+    <script>
+        function updateClock() {
+            const timeZones = {
+                "UTC": 0,
+                "EST": -5,
+                "CST": -6,
+                "MST": -7,
+                "PST": -8,
+                "CET": 1,
+                "IST": 5.5
+            };
+            let clockHTML = '';
+            const now = new Date();
+            Object.keys(timeZones).forEach(zone => {
+                const localTime = new Date(now.getTime() + (timeZones[zone] * 60 * 60 * 1000));
+                clockHTML += `<div>${zone}: ${localTime.toISOString().slice(0, 19).replace('T', ' ')}</div>`;
+            });
+            document.getElementById('clock').innerHTML = clockHTML;
+        }
+        setInterval(updateClock, 1000);
+        window.onload = updateClock;
+    </script>
+</head>
+<body>
+    <div id="clock"></div>
+</body>
+</html>
